@@ -11,9 +11,17 @@ type Props = {
    * Render background sections with square corners instead of rounded.
    */
   squareCorners?: boolean
+  /**
+   * Square the bottom corners where this section meets the next one (bottom margin "none").
+   */
+  squareBottom?: boolean
+  /**
+   * Square the top corners where the previous section meets this one (its bottom margin "none").
+   */
+  squareTop?: boolean
 }
 
-const ThreeColumn = ({items, config, squareCorners}: Props) => {
+const ThreeColumn = ({items, config, squareCorners, squareBottom, squareTop}: Props) => {
   const leftItems = items.filter(item => getParagraphBehaviors(item).layout_paragraphs?.region === "left")
   const mainItems = items.filter(
     item => !["left", "right"].includes(getParagraphBehaviors(item).layout_paragraphs?.region || "main")
@@ -24,6 +32,8 @@ const ThreeColumn = ({items, config, squareCorners}: Props) => {
       className={cn("mx-auto mb-80 h-fit", {
         "rounded-csp-lg": !!config?.bg_color && !squareCorners,
         gutters: !config?.bg_color,
+        "rounded-b-none": !!config?.bg_color && !squareCorners && squareBottom,
+        "rounded-t-none": !!config?.bg_color && !squareCorners && squareTop,
         "p-40": !!config?.bg_color,
         "pt-0": config?.top_padding === "none",
         "pt-80": config?.top_padding === "more",
