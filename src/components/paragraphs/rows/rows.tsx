@@ -53,15 +53,29 @@ const Rows = async ({components, squareCorners, className, ...props}: Props) => 
     }
   })
 
+  // Adjoining sections (the upper one has no bottom margin) share square corners where they meet, but only when
+  // both sections have a background.
+  const layoutIds = Object.keys(layouts)
+
   return (
     <div className={cn("@container", className)} {...props}>
-      {Object.keys(layouts).map(layoutId => (
+      {layoutIds.map((layoutId, i) => (
         <Row
           key={layoutId}
           layout={layouts[layoutId].layout}
           layoutSettings={layouts[layoutId].config}
           items={layouts[layoutId].children}
           squareCorners={squareCorners}
+          squareBottom={
+            layouts[layoutId].config?.bottom_margin === "none" &&
+            i < layoutIds.length - 1 &&
+            !!layouts[layoutIds[i + 1]].config?.bg_color
+          }
+          squareTop={
+            i > 0 &&
+            layouts[layoutIds[i - 1]].config?.bottom_margin === "none" &&
+            !!layouts[layoutIds[i - 1]].config?.bg_color
+          }
         />
       ))}
     </div>
@@ -73,11 +87,15 @@ const Row = ({
   layoutSettings,
   items,
   squareCorners,
+  squareBottom,
+  squareTop,
 }: {
   layout: LayoutParagraphBehaviors["layout_paragraphs"]["layout"]
   layoutSettings?: Record<string, unknown>
   items: ParagraphUnion[]
   squareCorners?: boolean
+  squareBottom?: boolean
+  squareTop?: boolean
 }) => {
   if (layout === "layout_paragraphs_2_column")
     return (
@@ -85,13 +103,31 @@ const Row = ({
         config={layoutSettings as Parameters<typeof TwoColumn>[0]["config"]}
         items={items}
         squareCorners={squareCorners}
+        squareBottom={squareBottom}
+        squareTop={squareTop}
       />
     )
   if (layout === "layout_paragraphs_3_column")
-    return <ThreeColumn config={layoutSettings} items={items} squareCorners={squareCorners} />
+    return (
+      <ThreeColumn
+        config={layoutSettings}
+        items={items}
+        squareCorners={squareCorners}
+        squareBottom={squareBottom}
+        squareTop={squareTop}
+      />
+    )
 
   // Fall back to one column if the layout is unknown.
-  return <OneColumn config={layoutSettings} items={items} squareCorners={squareCorners} />
+  return (
+    <OneColumn
+      config={layoutSettings}
+      items={items}
+      squareCorners={squareCorners}
+      squareBottom={squareBottom}
+      squareTop={squareTop}
+    />
+  )
 }
 
 export default Rows

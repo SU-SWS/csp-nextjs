@@ -11,9 +11,17 @@ type Props = HTMLAttributes<HTMLDivElement> & {
    * Render background sections with square corners instead of rounded.
    */
   squareCorners?: boolean
+  /**
+   * Square the bottom corners where this section meets the next one (bottom margin "none").
+   */
+  squareBottom?: boolean
+  /**
+   * Square the top corners where the previous section meets this one (its bottom margin "none").
+   */
+  squareTop?: boolean
 }
 
-const OneColumn = ({items, config, squareCorners, className, ...props}: Props) => {
+const OneColumn = ({items, config, squareCorners, squareBottom, squareTop, className, ...props}: Props) => {
   return (
     <div
       {...props}
@@ -21,6 +29,8 @@ const OneColumn = ({items, config, squareCorners, className, ...props}: Props) =
         "@container mb-80 h-fit space-y-40",
         {
           "rounded-csp-lg": !!config?.bg_color && !squareCorners,
+          "rounded-b-none": !!config?.bg_color && !squareCorners && squareBottom,
+          "rounded-t-none": !!config?.bg_color && !squareCorners && squareTop,
           "p-40": !!config?.bg_color,
           "pt-0": config?.top_padding === "none",
           "pt-80": config?.top_padding === "more",
