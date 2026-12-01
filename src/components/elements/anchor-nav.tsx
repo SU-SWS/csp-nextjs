@@ -158,6 +158,7 @@ const AnchorNav = ({horizontal = false, ...props}: Props) => {
     calculateOverflow()
   }, [horizontal, headings, calculateOverflow])
 
+  // Intentionally runs after every render; the guard keeps it to one measurement per set of headings.
   useLayoutEffect(() => {
     if (measuredRef.current === headings) return
     measureAndCalculate()
