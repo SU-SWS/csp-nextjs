@@ -234,7 +234,7 @@ const createOptions = (allowedTags?: Array<string>): HTMLReactParserOptions => {
 
           const headingContent = domToReact(children, options)
           return (
-            <NodeName {...props}>
+            <NodeName {...props} {...(domNode.name === "h2" && {showTopBorder: true})}>
               {headingContent}
               {hasLink(headingContent) && <ChevronRightIcon className={cn("inline fill-digital-red", icon)} />}
             </NodeName>
