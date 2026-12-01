@@ -23,11 +23,12 @@ const ThreeColumn = ({items, config, squareCorners}: Props) => {
     <div
       className={cn("mx-auto mb-80 h-fit", {
         "rounded-csp-lg": !!config?.bg_color && !squareCorners,
+        gutters: !config?.bg_color,
         "p-40": !!config?.bg_color,
         "pt-0": config?.top_padding === "none",
         "pt-80": config?.top_padding === "more",
         "mb-0": config?.bottom_margin === "none",
-        "mb-[.6rem]": config?.bottom_margin === "ultra-slim",
+        "mb-6": config?.bottom_margin === "ultra-slim",
         "pb-0": config?.bottom_padding === "none",
         "bg-fog-light": config?.bg_color === "f4f4f4",
         "bg-[#ebeae4]": config?.bg_color === "ebeae5",
