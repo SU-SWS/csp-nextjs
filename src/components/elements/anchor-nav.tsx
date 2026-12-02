@@ -100,14 +100,14 @@ const AnchorNav = ({horizontal = false, ...props}: Props) => {
 
     const headingWidth = headingRef.current?.offsetWidth || 0
     const totalItemsWidth = widths.reduce((a, b) => a + b, 0)
-    // The "See More" item is always rendered (invisibly when unused), so it takes up room either way. offsetWidth
-    // leaves out its rs-mr-2 margin, so add that. The left margin is auto and only absorbs leftover space.
+    // The "See More" item only takes up room when it shows, but it's always rendered so it can be measured.
+    // offsetWidth leaves out its rs-mr-2 margin, so add that. The left margin is auto and only absorbs leftover space.
     const overflowContainer = overflowContainerRef.current
-    const overflowBtnWidth = overflowContainer
-      ? overflowContainer.offsetWidth + parseFloat(getComputedStyle(overflowContainer).marginRight)
-      : 80
+    const overflowMarginRight = overflowContainer ? parseFloat(getComputedStyle(overflowContainer).marginRight) : 0
+    const overflowBtnWidth = overflowContainer ? overflowContainer.offsetWidth + overflowMarginRight : 80
 
-    if (headingWidth + totalItemsWidth + overflowBtnWidth <= containerWidth) {
+    // When everything fits, the list gets rs-pr-2 padding in place of the See More item, the same token as its margin.
+    if (headingWidth + totalItemsWidth + overflowMarginRight <= containerWidth) {
       setVisibleCount(null)
       return
     }
@@ -237,7 +237,7 @@ const AnchorNav = ({horizontal = false, ...props}: Props) => {
             id="anchor-nav"
             className={cn(
               "m-0 flex items-center gap-10 pl-40 text-16 font-normal whitespace-nowrap text-archway-dark",
-              {"rs-pt-1 rs-pb-0 pl-20": !horizontal}
+              {"py-12": horizontal, "rs-pt-1 rs-pb-0 pl-20": !horizontal}
             )}
           >
             <OnThisPageIcon className="w-20 text-black-50" />
@@ -250,6 +250,7 @@ const AnchorNav = ({horizontal = false, ...props}: Props) => {
           className={cn("list-unstyled", {
             "flex flex-row flex-nowrap items-center": horizontal,
             "rs-mb-1": !horizontal,
+            "rs-pr-2": horizontal && width && width >= ANCHOR_NAV_BREAK && !hasOverflow,
             hidden: width && width < ANCHOR_NAV_BREAK && !mobileMenuOpen,
             "absolute top-full left-0 z-10 mt-6 block w-fit min-w-sm rounded-csp-sm border border-fog-dark bg-csp-cream p-12.5":
               width && width < ANCHOR_NAV_BREAK && mobileMenuOpen,
@@ -270,12 +271,12 @@ const AnchorNav = ({horizontal = false, ...props}: Props) => {
             </li>
           ))}
 
-          {/* Overflow button — always rendered when horizontal so its width can be measured */}
+          {/* Overflow button: always rendered when horizontal so its width can be measured; taken out of the row (absolute) when unused. */}
           {horizontal && width && width >= ANCHOR_NAV_BREAK && (
             <li
               ref={overflowContainerRef}
               className={cn("relative my-0 rs-mr-2 ml-auto shrink-0 p-10", {
-                "pointer-events-none invisible": !hasOverflow,
+                "pointer-events-none invisible absolute": !hasOverflow,
               })}
             >
               <button
