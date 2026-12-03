@@ -34,6 +34,7 @@ import ThreadsIcon from "@components/elements/icons/ThreadsIcon"
 import ActionLink from "@components/elements/action-link"
 import {UsersIcon} from "@heroicons/react/24/solid"
 import Button from "@components/elements/button"
+import VimeoIcon from "@components/elements/icons/VimeoIcon"
 
 type Props = HTMLAttributes<HTMLDivElement>
 
@@ -245,6 +246,7 @@ const SocialIcon = ({url}: {url: string}) => {
   if (url.includes("mastodon")) return <MastodonIcon />
   if (url.includes("threads")) return <ThreadsIcon />
   if (url.includes("youtube")) return <YoutubeIcon />
+  if (url.includes("vimeo")) return <VimeoIcon />
 
   console.warn("Social link icon not supported: " + url)
   return null
