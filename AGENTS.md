@@ -163,6 +163,7 @@ SAML_IDP_CERT=[IdP signing certificate(s)]
 SAML_PRIVATE_KEY=[SP private key for decrypting assertions]
 SAML_SIGNING_CERT=[SP certificate published in the SAML metadata]
 JWT_SECRET=[JSON web token encryption key]
+CSP_PRODUCT_URL=[Salesforce storefront product page base url, proxied under its own path on the FE. Defaults to the dev sandbox]
 ```
 
 ## Development Workflow
