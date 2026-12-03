@@ -32,7 +32,7 @@ const StanfordOpportunityPage = async ({node, ...props}: Props) => {
       {image?.url && (
         <div className="relative mb-40 aspect-2/1">
           <Image
-            className="ed11y-ignore object-cover"
+            className="ed11y-ignore rounded-csp-md object-cover"
             src={image.url}
             alt=""
             fill

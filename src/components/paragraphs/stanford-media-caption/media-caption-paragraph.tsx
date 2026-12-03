@@ -21,7 +21,7 @@ const MediaCaptionParagraph = ({paragraph, ...props}: Props) => {
       {image?.url && (
         <div className="relative aspect-video w-full">
           <BlurImage
-            className="object-cover"
+            className="rounded-csp-md object-cover"
             src={image.url}
             blurSrc={image.variations?.[0]?.url}
             alt={image.alt || ""}

@@ -423,12 +423,20 @@ const cleanMediaMarkup = (node: Element, options: HTMLReactParserOptions) => {
 const WysiwygImage = ({
   src,
   alt,
+  className,
   ...props
 }: ImgHTMLAttributes<HTMLImageElement> & {
   src: string
 }) => (
   // eslint-disable-next-line @next/next/no-img-element -- see above
-  <img src={src.trim()} alt={alt || ""} loading="lazy" decoding="async" {...props} />
+  <img
+    src={src.trim()}
+    alt={alt || ""}
+    loading="lazy"
+    decoding="async"
+    {...props}
+    className={cn("rounded-csp-md", className)}
+  />
 )
 
 const defaultOptions = createOptions()

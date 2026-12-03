@@ -51,7 +51,7 @@ const StanfordNewsListItem = ({node, headingLevel, ...props}: Props) => {
           <div className="order-1 w-full shrink-0 @3xl:w-1/4">
             <div className="relative mb-20 aspect-video @3xl:order-2 @3xl:mb-0">
               <Image
-                className="ed11y-ignore object-cover"
+                className="ed11y-ignore rounded-csp-md object-cover"
                 src={image.url}
                 alt=""
                 fill

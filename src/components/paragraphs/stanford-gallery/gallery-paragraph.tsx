@@ -70,7 +70,7 @@ const GalleryImage = ({
           scroll={false}
         >
           <Image
-            className="object-cover"
+            className="rounded-csp-md object-cover"
             src={imageUrl}
             alt={image.suGalleryImage?.alt || ""}
             fill

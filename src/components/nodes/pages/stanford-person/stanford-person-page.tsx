@@ -43,7 +43,7 @@ const StanfordPersonPage = ({node, ...props}: Props) => {
           {imageUrl && (
             <div className="relative mx-auto aspect-square w-250 shrink-0 lg:mx-0">
               <Image
-                className="rounded-full object-cover"
+                className="rounded-csp-md object-cover"
                 src={imageUrl}
                 alt=""
                 loading="eager"
