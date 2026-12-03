@@ -182,7 +182,7 @@ const UpNextMedia = ({media}: {media: NodeStanfordMedia}) => {
               alt={media.suMediaImage.mediaImage.alt || ""}
               fill
               sizes="(max-width: 768px) 25vw, 350px"
-              className="object-fill"
+              className="rounded-csp-md object-fill"
             />
           </div>
         )}

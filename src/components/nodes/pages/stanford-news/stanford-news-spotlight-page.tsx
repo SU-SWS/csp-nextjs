@@ -44,7 +44,7 @@ const StanfordNewsSpotlightPage = ({node, ...props}: Props) => {
             <figure className="w-3/12">
               <div className="relative aspect-square w-full">
                 <Image
-                  className="object-cover"
+                  className="rounded-csp-md object-cover"
                   src={imageUrl}
                   alt={imageAlt}
                   loading="eager"

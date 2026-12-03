@@ -21,7 +21,7 @@ const StanfordPersonCard = ({node, headingLevel, ...props}: Props) => {
       {imageUrl && (
         <div className="relative mx-auto mb-40 aspect-square w-3/5">
           <Image
-            className="ed11y-ignore rounded-full object-cover"
+            className="ed11y-ignore rounded-csp-md object-cover"
             src={imageUrl}
             alt=""
             fill

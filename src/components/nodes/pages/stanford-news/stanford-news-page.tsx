@@ -63,7 +63,7 @@ const StanfordNewsPage = ({node, ...props}: Props) => {
         <figure className="mb-64">
           <div className="relative aspect-video w-full">
             <Image
-              className="object-cover"
+              className="rounded-csp-md object-cover"
               src={bannerImageUrl}
               alt={bannerImageAlt}
               loading="eager"
