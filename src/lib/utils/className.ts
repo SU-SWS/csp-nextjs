@@ -5,7 +5,7 @@ import {ClassValue, clsx} from "clsx"
 // Creates an array containing type-# classes from 0 to 1
 const typeClasses = Array.from({length: 10}, (_, i) => `type-${i}`)
 // Creates an array containing text-# classes from 11 to 30
-const textClasses = Array.from({length: 20}, (_, i) => `text-${i + 11}`)
+const textClasses = Array.from({length: 50}, (_, i) => `text-${i + 11}`)
 
 const typographyClasses = [...textClasses, ...typeClasses]
 

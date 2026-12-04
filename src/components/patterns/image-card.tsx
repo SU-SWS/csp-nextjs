@@ -38,6 +38,10 @@ type Props = HTMLAttributes<HTMLElement | HTMLDivElement> & {
    * derivatives, which are already sized and carry an `?itok=` token.
    */
   imageUnoptimized?: boolean
+  /**
+   * Leave the card body transparent so a background color on the wrapper shows through.
+   */
+  transparentBody?: boolean
 }
 
 export type ImageCardBgColor = "2e2d29" | "8c1515" | "620059" | "007c92" | "175e54" | "f4f4f4"
@@ -51,6 +55,7 @@ const ImageCard = ({
   squareImage,
   variant,
   bgColor,
+  transparentBody,
   children,
   ...props
 }: Props) => {
@@ -93,7 +98,8 @@ const ImageCard = ({
 
       <div
         className={cn("flex flex-col", {
-          "flex-1 rounded-b-csp-lg bg-csp-cream rs-pt-2 rs-pr-3 rs-pb-3 rs-pl-2": !isPoster,
+          "flex-1 rounded-b-csp-lg rs-pt-2 rs-pr-3 rs-pb-3 rs-pl-2": !isPoster,
+          "bg-csp-cream": !isPoster && !transparentBody,
           "flex-1 rs-gap-1 rounded-csp-md rs-p-4": isPoster,
           "bg-archway-dark": isPoster && bgColor === "2e2d29",
           "bg-cardinal-red": isPoster && bgColor === "8c1515",
