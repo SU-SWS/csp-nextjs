@@ -63,7 +63,7 @@ const ImageCard = ({
       className={cn(
         "relative h-full w-full rounded-csp-lg border",
         {
-          "content-width border-fog-dark": !isPoster,
+          "content-width flex flex-col border-fog-dark": !isPoster,
           "overflow-hidden rounded-t-csp-lg": !imageUrl && !videoUrl && !isPoster,
           "centered flex w-[calc(100%-0.8rem)] max-w-1600 flex-col gap-6 border-none lg:flex-row": isPoster,
         },
@@ -93,15 +93,15 @@ const ImageCard = ({
 
       <div
         className={cn("flex flex-col", {
-          "rounded-b-csp-lg bg-csp-cream rs-pt-2 rs-pr-3 rs-pb-3 rs-pl-2": !isPoster,
+          "flex-1 rounded-b-csp-lg bg-csp-cream rs-pt-2 rs-pr-3 rs-pb-3 rs-pl-2": !isPoster,
           "flex-1 rs-gap-1 rounded-csp-md rs-p-4": isPoster,
           "bg-archway-dark": isPoster && bgColor === "2e2d29",
           "bg-cardinal-red": isPoster && bgColor === "8c1515",
           "bg-plum": isPoster && bgColor === "620059",
           "bg-lagunita": isPoster && bgColor === "007c92",
           "bg-palo-alto": isPoster && bgColor === "175e54",
-          "bg-fog-light text-archway-dark": isPoster && bgColor === "f4f4f4",
-          "[&>div]:text-archway-dark": isPoster && !bgColor,
+          "border border-fog-dark bg-csp-cream text-archway-dark": isPoster && bgColor === "f4f4f4",
+          "border border-stone [&>div]:text-archway-dark": isPoster && !bgColor,
         })}
       >
         {children}
