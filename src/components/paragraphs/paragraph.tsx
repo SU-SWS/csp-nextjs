@@ -37,7 +37,9 @@ const ParagraphComponent = async ({paragraph}: Props) => {
 
   switch (paragraph.__typename) {
     case "ParagraphStanfordBanner":
-      return <BannerParagraph paragraph={paragraph} {...itemProps} />
+      // Paragraph only renders inside row sections, so a banner that ends a section drops its own bottom margin and
+      // the section's bottom margin setting controls the spacing.
+      return <BannerParagraph paragraph={paragraph} className="last:mb-0" {...itemProps} />
     case "ParagraphStanfordCard":
       return <CardParagraph paragraph={paragraph} {...itemProps} />
     case "ParagraphStanfordEntity":
