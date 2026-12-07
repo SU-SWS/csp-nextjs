@@ -2,12 +2,12 @@ import {HtmlHTMLAttributes} from "react"
 import {ParagraphStanfordStatCard} from "@lib/gql/__generated__/graphql"
 import {H2, H3, H4} from "@components/elements/headers"
 import Wysiwyg from "@components/elements/wysiwyg"
-import Link from "@components/elements/link"
+import Button from "@components/elements/button"
+import ActionLink from "@components/elements/action-link"
 import ReverseVisualOrder from "@components/elements/reverse-visual-order"
 import ImageCard from "@components/patterns/image-card"
 import CountUpNumber from "@components/elements/count-up"
 import cn from "@lib/utils/className"
-import {ChevronRightIcon} from "@heroicons/react/20/solid"
 import {getIdFromText} from "@lib/utils/text-tools"
 
 type Props = HtmlHTMLAttributes<HTMLDivElement> & {
@@ -45,6 +45,9 @@ const StatCardParagraph = ({paragraph, ...props}: Props) => {
   const allowTextColors = !paragraph.suStatBgColor?.color || ["f4f4f4"].includes(paragraph.suStatBgColor?.color)
   const whiteText =
     paragraph.suStatBgColor?.color && !["f4f4f4", "e98300", "e04f39"].includes(paragraph.suStatBgColor?.color)
+  const transparentButton =
+    paragraph.suStatBgColor?.color &&
+    ["8c1515", "620059", "007c92", "175e54", "53565a", "544948"].includes(paragraph.suStatBgColor.color)
   const id = headerTag !== "div" ? getIdFromText(paragraph.suStatHeadline) : undefined
 
   return (
@@ -68,6 +71,7 @@ const StatCardParagraph = ({paragraph, ...props}: Props) => {
       imageUrl={paragraph.suStatImage?.mediaImage.url}
       imageAlt={paragraph.suStatImage?.mediaImage.alt}
       isArticle={!!paragraph.suStatHeadline && headerTag !== "div"}
+      transparentBody={!!paragraph.suStatBgColor?.color}
     >
       <ReverseVisualOrder>
         {paragraph.suStatHeadline && (
@@ -132,20 +136,33 @@ const StatCardParagraph = ({paragraph, ...props}: Props) => {
       </ReverseVisualOrder>
       <Wysiwyg html={paragraph.suStatBody?.processed} />
       {paragraph.suStatButton?.url && (
-        <Link
-          className={cn("group flex w-fit items-center gap-6 text-black no-underline hocus:underline", {
-            "border border-black px-14 py-10": paragraph.suStatLinkStyle === "button",
-            "border-white text-white hocus:text-white": whiteText,
-            "mx-auto": paragraph.suStatCentered,
-          })}
-          href={paragraph.suStatButton.url}
-        >
-          {paragraph.suStatButton.title}
-
-          {paragraph.suStatLinkStyle !== "button" && (
-            <ChevronRightIcon className="shrink-0 transition-all group-hocus:translate-x-1.5" width={20} />
+        <>
+          {paragraph.suStatLinkStyle === "button" && (
+            <Button
+              href={paragraph.suStatButton.url}
+              className={cn("rs-mt-2 hocus:border-csp-digital-red-dark", {
+                "border-csp-cream/50 bg-transparent text-csp-cream hocus:border-stone hocus:bg-archway-dark":
+                  transparentButton,
+                "border-csp-digital-red-xdark bg-cardinal-red": !transparentButton,
+                "mx-auto": paragraph.suStatCentered,
+              })}
+            >
+              {paragraph.suStatButton.title}
+            </Button>
           )}
-        </Link>
+          {paragraph.suStatLinkStyle !== "button" && (
+            <ActionLink
+              href={paragraph.suStatButton.url}
+              className={cn("rs-mt-2 w-fit items-center font-sans text-18 font-normal no-underline hocus:underline", {
+                "text-white hocus:text-white": whiteText,
+                "text-archway-dark hocus:text-archway-dark": !whiteText,
+                "mx-auto": paragraph.suStatCentered,
+              })}
+            >
+              {paragraph.suStatButton.title}
+            </ActionLink>
+          )}
+        </>
       )}
     </ImageCard>
   )
