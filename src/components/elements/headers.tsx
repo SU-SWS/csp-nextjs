@@ -10,6 +10,13 @@ type H1Props = Props & {
   showTopBorder?: boolean
 }
 
+type H2Props = Props & {
+  /**
+   * Show the red rule above the heading. Defaults to false.
+   */
+  showTopBorder?: boolean
+}
+
 const headingLinkClasses = "[&_a]:text-digital-red [&_a]:hocus:text-black [&_a]:hocus:underline"
 
 export const H1 = ({children, className, showTopBorder = true, ...props}: H1Props) => {
@@ -30,14 +37,22 @@ export const H1 = ({children, className, showTopBorder = true, ...props}: H1Prop
   )
 }
 
-export const H2 = ({children, className, ...props}: Props) => {
+export const H2 = ({children, className, showTopBorder = false, ...props}: H2Props) => {
   // Only generate an id when one wasn't given, otherwise the generated id is thrown away but still
   // consumes a suffix for the next heading with the same text.
   const id = !props.id && typeof children === "string" ? getIdFromText(children) : undefined
   return (
     <h2
       id={id}
-      className={cn(headingLinkClasses, "rs-mt-2 rs-mb-neg1 font-serif type-3 font-normal", className)}
+      className={cn(
+        headingLinkClasses,
+        "rs-mt-2 rs-mb-neg1 font-serif type-3 font-normal",
+        {
+          "before:rs-mb-0 before:block before:h-5 before:w-full before:max-w-[5rem] before:rounded-md before:bg-cardinal-red before:content-['']":
+            showTopBorder,
+        },
+        className
+      )}
       {...props}
     >
       {children}
