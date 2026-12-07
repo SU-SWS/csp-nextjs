@@ -252,7 +252,7 @@ const AnchorNav = ({horizontal = false, ...props}: Props) => {
             "rs-mb-1": !horizontal,
             "rs-pr-2": horizontal && width && width >= ANCHOR_NAV_BREAK && !hasOverflow,
             hidden: width && width < ANCHOR_NAV_BREAK && !mobileMenuOpen,
-            "absolute top-full left-0 z-10 mt-6 block w-fit min-w-sm rounded-csp-sm border border-fog-dark bg-csp-cream p-12.5":
+            "absolute top-full left-0 z-10 mt-6 block max-h-410 w-fit min-w-sm overflow-y-auto rounded-csp-sm border border-fog-dark bg-csp-cream p-12.5":
               width && width < ANCHOR_NAV_BREAK && mobileMenuOpen,
           })}
         >
@@ -299,7 +299,7 @@ const AnchorNav = ({horizontal = false, ...props}: Props) => {
                 <ul
                   id={menuPanelId}
                   aria-labelledby={menuButtonId}
-                  className="absolute top-full right-0 z-10 m-0 mt-10 w-sm list-none rounded-csp-sm border border-fog-dark bg-csp-cream rs-py-2 rs-px-3"
+                  className="absolute top-full right-0 z-10 m-0 mt-10 max-h-410 w-sm list-none overflow-y-auto rounded-csp-sm border border-fog-dark bg-csp-cream rs-p-1"
                 >
                   {overflowHeadings.map(({id, text}) => (
                     <li key={id} className="m-0 px-0 rs-pb-1 last:pb-0">
