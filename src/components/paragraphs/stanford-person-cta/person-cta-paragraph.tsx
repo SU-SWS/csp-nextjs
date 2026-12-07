@@ -17,7 +17,7 @@ const PersonCtaParagraph = ({paragraph, ...props}: Props) => {
       {image?.url && (
         <div className="relative aspect-square w-200">
           <Image
-            className="rounded-full"
+            className="rounded-csp-md"
             src={ctaImage?.url || image.url}
             alt={image.alt || ""}
             fill
