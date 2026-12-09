@@ -54,7 +54,7 @@ const MainMenuClient = ({hideSearch, menuItems}: Props) => {
     <nav id={id} aria-label="Main Navigation" className="lg:centered" ref={menuRef}>
       <Hamburger
         ref={buttonRef}
-        className="group absolute top-[7.3rem] right-25 z-10 flex flex-row-reverse items-center sm:top-[2.7rem] md:top-[3.9rem] md:right-[6rem] lg:hidden"
+        className="group absolute top-[7.3rem] right-25 z-10 flex flex-row-reverse items-center md:top-[3.9rem] md:right-60 lg:hidden"
         onClick={() => {
           openMenu()
           lockScroll()
@@ -64,10 +64,7 @@ const MainMenuClient = ({hideSearch, menuItems}: Props) => {
         aria-label={menuOpen ? "Close Main Navigation Menu" : "Open Main Navigation Menu"}
         aria-controls={`${id}-dialog`}
       >
-        <span
-          className="mr-10 text-17 text-archway-light group-hocus-visible:underline sm:mt-[.4rem] md:mt-1.25"
-          aria-hidden="true"
-        >
+        <span className="mr-10 text-17 text-archway-light group-hocus-visible:underline md:mt-1.25" aria-hidden="true">
           {menuOpen ? "Close" : "Menu"}
         </span>
       </Hamburger>
@@ -177,7 +174,7 @@ const MenuItem = ({id, url, title, children, level}: MenuItemProps) => {
       >
         {title}
       </Link>
-      {level === 0 && <span className="mb-[6px] ml-12.5 hidden h-[25px] lg:block" />}
+      {level === 0 && <span className="mb-6 ml-12.5 hidden h-25 lg:block" />}
 
       {!!children.length && (
         <>

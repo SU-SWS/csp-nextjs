@@ -37,7 +37,7 @@ export const Lockup = async () => {
 
   if (!lockupSettingsConfig || lockupSettingsConfig.suLockupEnabled) {
     return (
-      <div className="py-25 pb-10 whitespace-nowrap sm:pb-25 md:whitespace-normal">
+      <div className="py-25 pb-10 whitespace-nowrap md:pb-25 md:whitespace-normal">
         <Link href="/" className="flex items-center gap-5 no-underline">
           <div className="self-end">
             <div className="mr-5 inline-block border-r border-black pr-5">
