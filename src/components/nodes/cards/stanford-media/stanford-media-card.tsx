@@ -27,7 +27,7 @@ const StanfordMediaCard = ({node, headingLevel, ...props}: Props) => {
   return (
     <ImageCard {...props} aria-label={node.title} imageUrl={image?.url} isArticle>
       <ReverseVisualOrder>
-        <Heading className="[&_a]:text-black">
+        <Heading className="mt-0 [&_a]:text-black">
           <Link href={node.suMediaSource?.url || node.path}>{node.title}</Link>
         </Heading>
 

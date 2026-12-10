@@ -33,7 +33,7 @@ const StanfordNewsCard = ({node, headingLevel, ...props}: Props) => {
       squareImage={node.layoutSelection?.id === "news_spotlight"}
     >
       <ReverseVisualOrder>
-        <Heading className="[&_a]:text-black">
+        <Heading className="mt-0 [&_a]:text-black">
           <Link href={node.suNewsSource?.url || node.path}>{node.title}</Link>
         </Heading>
 

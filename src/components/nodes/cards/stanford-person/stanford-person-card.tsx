@@ -31,7 +31,7 @@ const StanfordPersonCard = ({node, headingLevel, ...props}: Props) => {
         </div>
       )}
 
-      <Heading>
+      <Heading className="mt-0">
         <Link href={node.suPersonSource?.url || node.path}>{node.title}</Link>
       </Heading>
 

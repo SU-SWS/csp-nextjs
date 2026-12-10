@@ -15,7 +15,7 @@ const StanfordCourseCard = ({node, headingLevel, ...props}: Props) => {
   return (
     <ImageCard {...props} aria-label={node.title} isArticle>
       <ReverseVisualOrder>
-        <Heading>
+        <Heading className="mt-0">
           <Link href={node.path}>{node.title}</Link>
         </Heading>
 

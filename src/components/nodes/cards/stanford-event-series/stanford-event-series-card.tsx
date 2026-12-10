@@ -13,7 +13,7 @@ const StanfordEventSeriesCard = ({node, headingLevel, ...props}: Props) => {
   const Heading = headingLevel === "h3" ? H3 : H2
   return (
     <ImageCard {...props} aria-label={node.title} isArticle>
-      <Heading className="[&_a]:text-black [&_a]:hocus:text-digital-red">
+      <Heading className="mt-0 [&_a]:text-black [&_a]:hocus:text-digital-red">
         <Link href={node.path}>{node.title}</Link>
       </Heading>
       {node.suEventSeriesDek && <p>{node.suEventSeriesDek}</p>}

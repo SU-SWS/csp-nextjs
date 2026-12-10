@@ -22,7 +22,7 @@ const StanfordPolicyCard = ({node, headingLevel, ...props}: Props) => {
   const teaserSummary = node.body?.summary || trimmedBodyText + "..."
   return (
     <ImageCard {...props} aria-label={node.title} isArticle>
-      <Heading>
+      <Heading className="mt-0">
         <Link href={node.suPolicySource?.url || node.path}>{node.title}</Link>
       </Heading>
 
