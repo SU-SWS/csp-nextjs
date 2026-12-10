@@ -26,7 +26,7 @@ const StanfordOpportunityCard = ({node, headingLevel, ...props}: Props) => {
       squareImage
     >
       <ReverseVisualOrder>
-        <Heading className="[&_a]:text-black">
+        <Heading className="mt-0 [&_a]:text-black">
           <Link href={node.suOppSource?.url || node.path}>{node.title}</Link>
         </Heading>
         {node.suOppType && <div>{node.suOppType?.map(type => type.name).join(", ")}</div>}

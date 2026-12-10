@@ -48,7 +48,7 @@ const StanfordEventCard = ({node, headingLevel, ...props}: Props) => {
       </div>
 
       <ReverseVisualOrder>
-        <Heading className="[&_a]:text-black [&_a]:hocus:text-digital-red">
+        <Heading className="mt-0 [&_a]:text-black [&_a]:hocus:text-digital-red">
           <Link href={node.suEventSource?.url || node.path}>{node.title}</Link>
         </Heading>
 
