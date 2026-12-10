@@ -205,9 +205,10 @@ const AnchorNav = ({horizontal = false, ...props}: Props) => {
       <nav
         aria-labelledby="anchor-nav"
         className={cn(
-          "relative mx-auto w-fit min-w-xs items-center rounded-csp-sm border border-fog-dark bg-csp-cream font-sans lg:mx-0",
+          "relative mx-auto w-fit min-w-xs items-center rounded-csp-sm border border-fog-dark bg-csp-cream font-sans",
           {
             "flex rounded-full": horizontal,
+            "lg:mx-0": !horizontal,
           }
         )}
       >
