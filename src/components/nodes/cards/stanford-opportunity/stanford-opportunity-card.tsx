@@ -5,6 +5,7 @@ import {NodeStanfordOpportunity} from "@lib/gql/__generated__/graphql"
 import ImageCard from "@components/patterns/image-card"
 import Wysiwyg from "@components/elements/wysiwyg"
 import ReverseVisualOrder from "@components/elements/reverse-visual-order"
+import cn from "@lib/utils/className"
 import {getImageStyle} from "@lib/utils/image-style"
 
 type Props = HtmlHTMLAttributes<HTMLDivElement> & {
@@ -26,10 +27,10 @@ const StanfordOpportunityCard = ({node, headingLevel, ...props}: Props) => {
       squareImage
     >
       <ReverseVisualOrder>
-        <Heading className="[&_a]:text-black">
+        <Heading className={cn("[&_a]:text-black", {"mt-0": !node.suOppType?.length})}>
           <Link href={node.suOppSource?.url || node.path}>{node.title}</Link>
         </Heading>
-        {node.suOppType && <div>{node.suOppType?.map(type => type.name).join(", ")}</div>}
+        {!!node.suOppType?.length && <div>{node.suOppType?.map(type => type.name).join(", ")}</div>}
       </ReverseVisualOrder>
       <Wysiwyg html={node.suOppSummary?.processed || node.body?.summary} />
       {node.suOppCardFooter && <Wysiwyg html={node.suOppCardFooter.processed} />}

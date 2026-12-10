@@ -4,6 +4,7 @@ import {HtmlHTMLAttributes} from "react"
 import {NodeStanfordNews} from "@lib/gql/__generated__/graphql"
 import ImageCard from "@components/patterns/image-card"
 import ReverseVisualOrder from "@components/elements/reverse-visual-order"
+import cn from "@lib/utils/className"
 
 type Props = HtmlHTMLAttributes<HTMLDivElement> & {
   node: NodeStanfordNews
@@ -33,7 +34,7 @@ const StanfordNewsCard = ({node, headingLevel, ...props}: Props) => {
       squareImage={node.layoutSelection?.id === "news_spotlight"}
     >
       <ReverseVisualOrder>
-        <Heading className="[&_a]:text-black">
+        <Heading className={cn("[&_a]:text-black", {"mt-0": !publishDate})}>
           <Link href={node.suNewsSource?.url || node.path}>{node.title}</Link>
         </Heading>
 
