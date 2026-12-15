@@ -9,7 +9,11 @@ type Props = HtmlHTMLAttributes<HTMLDivElement> & {
 
 const WysiwygParagraph = ({paragraph, ...props}: Props) => {
   return (
-    <Wysiwyg html={paragraph.suWysiwygText?.processed} className={cn("content-width", props.className)} {...props} />
+    <Wysiwyg
+      html={paragraph.suWysiwygText?.processed}
+      className={cn("content-width [&_h2]:rs-mt-5", props.className)}
+      {...props}
+    />
   )
 }
 export default WysiwygParagraph
