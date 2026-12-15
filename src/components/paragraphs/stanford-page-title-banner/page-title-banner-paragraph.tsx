@@ -18,7 +18,7 @@ const PageTitleBannerParagraph = ({paragraph, pageTitle, ...props}: Props) => {
       eagerLoadImage
       overlayPosition="left"
     >
-      <H1 className="order-2 m-0 p-0 font-serif type-5 font-normal text-csp-cream @6xl:my-60">{pageTitle}</H1>
+      <H1 className="order-2 m-0 p-0 font-serif type-5 font-normal text-csp-cream @9xl:my-60">{pageTitle}</H1>
     </HeroBanner>
   )
 }
