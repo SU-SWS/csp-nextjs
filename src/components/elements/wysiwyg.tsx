@@ -77,6 +77,7 @@ const blockSpacing: Record<string, string> = {
   ul: "rs-mb-2",
   ol: "rs-mb-2",
   dl: "rs-mb-2",
+  h2: "rs-mt-5",
   h3: "[h2+&]:rs-mt-1",
   h4: "[h3+&]:rs-mt-1",
   h5: "[h4+&]:rs-mt-1",
