@@ -19,9 +19,13 @@ type Props = {
    * Which heading level the node title should display.
    */
   headingLevel?: "h2" | "h3"
+  /**
+   * Extra classes for the card wrapper.
+   */
+  className?: string
 }
 
-const NodeCard = ({node, headingLevel}: Props) => {
+const NodeCard = ({node, headingLevel, className}: Props) => {
   const itemProps: {[key: string]: string} = {}
   if (process.env.NODE_ENV === "development") {
     itemProps["data-type"] = node.__typename || "unknown"
@@ -29,25 +33,25 @@ const NodeCard = ({node, headingLevel}: Props) => {
   }
   switch (node.__typename) {
     case "NodeStanfordCourse":
-      return <StanfordCourseCard node={node} headingLevel={headingLevel} {...itemProps} />
+      return <StanfordCourseCard node={node} headingLevel={headingLevel} className={className} {...itemProps} />
     case "NodeStanfordEvent":
-      return <StanfordEventCard node={node} headingLevel={headingLevel} {...itemProps} />
+      return <StanfordEventCard node={node} headingLevel={headingLevel} className={className} {...itemProps} />
     case "NodeStanfordEventSeries":
-      return <StanfordEventSeriesCard node={node} headingLevel={headingLevel} {...itemProps} />
+      return <StanfordEventSeriesCard node={node} headingLevel={headingLevel} className={className} {...itemProps} />
     case "NodeStanfordMedia":
-      return <StanfordMediaCard node={node} headingLevel={headingLevel} />
+      return <StanfordMediaCard node={node} headingLevel={headingLevel} className={className} />
     case "NodeStanfordNews":
-      return <StanfordNewsCard node={node} headingLevel={headingLevel} {...itemProps} />
+      return <StanfordNewsCard node={node} headingLevel={headingLevel} className={className} {...itemProps} />
     case "NodeStanfordPage":
-      return <StanfordPageCard node={node} headingLevel={headingLevel} {...itemProps} />
+      return <StanfordPageCard node={node} headingLevel={headingLevel} className={className} {...itemProps} />
     case "NodeStanfordPerson":
-      return <StanfordPersonCard node={node} headingLevel={headingLevel} {...itemProps} />
+      return <StanfordPersonCard node={node} headingLevel={headingLevel} className={className} {...itemProps} />
     case "NodeStanfordPolicy":
-      return <StanfordPolicyCard node={node} headingLevel={headingLevel} {...itemProps} />
+      return <StanfordPolicyCard node={node} headingLevel={headingLevel} className={className} {...itemProps} />
     case "NodeStanfordPublication":
-      return <StanfordPublicationCard node={node} headingLevel={headingLevel} {...itemProps} />
+      return <StanfordPublicationCard node={node} headingLevel={headingLevel} className={className} {...itemProps} />
     case "NodeStanfordOpportunity":
-      return <StanfordOpportunityCard node={node} headingLevel={headingLevel} {...itemProps} />
+      return <StanfordOpportunityCard node={node} headingLevel={headingLevel} className={className} {...itemProps} />
   }
 }
 export default NodeCard

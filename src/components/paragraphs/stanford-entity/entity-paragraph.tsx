@@ -73,7 +73,13 @@ const EntityTeaser = async ({entityPath, headingLevel = "h2"}: {entityPath: stri
   // full node with its body and every nested paragraph.
   const {entity} = await getEntityFromPath(entityPath, false, true)
   if (!entity) return null
-  return <NodeCard node={entity} headingLevel={headingLevel} />
+  return (
+    <NodeCard
+      node={entity}
+      headingLevel={headingLevel}
+      className={entity.__typename === "NodeStanfordPage" ? "[&_h2]:type-2 [&_p]:mb-0" : undefined}
+    />
+  )
 }
 
 export default EntityParagraph
