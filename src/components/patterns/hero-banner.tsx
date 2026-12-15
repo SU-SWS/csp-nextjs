@@ -33,6 +33,10 @@ type Props = HtmlHTMLAttributes<HTMLDivElement> & {
    * Position of the text over the image.
    */
   overlayColor?: OverlayColors
+  /**
+   * Use a 350px minimum height instead of 500px when the text overlays the image. Used by the page title banner.
+   */
+  compact?: Maybe<boolean>
 }
 
 const HeroBanner = ({
@@ -43,6 +47,7 @@ const HeroBanner = ({
   isSection,
   overlayPosition,
   overlayColor,
+  compact,
   children,
   ...props
 }: Props) => {
@@ -55,7 +60,8 @@ const HeroBanner = ({
         "@container relative mx-auto rs-mb-5 flex w-[calc(100%-0.8rem)] max-w-1600 flex-col justify-center overflow-hidden rounded-csp-lg",
         {
           "bg-archway-dark": children,
-          "min-h-500": overlayPosition === "center" || !children,
+          "min-h-500": overlayPosition === "center" && children,
+          "aspect-16/5": !children,
         },
         props.className
       )}
@@ -106,8 +112,9 @@ const HeroBanner = ({
           className={cn("relative z-11 flex flex-col gap-21", {
             "cc items-center justify-center rs-py-4 text-center text-white @6xl:max-w-800":
               overlayPosition === "center",
-            "justify-center rs-p-2 @9xl:z-10 @9xl:min-h-500 @9xl:max-w-9xl @9xl:bg-transparent":
-              overlayPosition !== "center",
+            "justify-center rs-p-2 @9xl:z-10 @9xl:max-w-9xl @9xl:bg-transparent": overlayPosition !== "center",
+            "@9xl:min-h-350": overlayPosition !== "center" && compact,
+            "@9xl:min-h-500": overlayPosition !== "center" && !compact,
             "relative text-right @9xl:mr-40 @9xl:ml-auto @9xl:items-end": overlayPosition === "right",
             "@9xl:mr-auto @9xl:ml-40": overlayPosition === "left",
           })}
