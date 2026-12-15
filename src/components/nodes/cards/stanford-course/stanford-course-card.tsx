@@ -4,6 +4,7 @@ import {HtmlHTMLAttributes} from "react"
 import {NodeStanfordCourse} from "@lib/gql/__generated__/graphql"
 import ImageCard from "@components/patterns/image-card"
 import ReverseVisualOrder from "@components/elements/reverse-visual-order"
+import cn from "@lib/utils/className"
 
 type Props = HtmlHTMLAttributes<HTMLDivElement> & {
   node: NodeStanfordCourse
@@ -15,7 +16,7 @@ const StanfordCourseCard = ({node, headingLevel, ...props}: Props) => {
   return (
     <ImageCard {...props} aria-label={node.title} isArticle>
       <ReverseVisualOrder>
-        <Heading>
+        <Heading className={cn({"mt-0": !node.suCourseSubject && !node.suCourseAcademicYear})}>
           <Link href={node.path}>{node.title}</Link>
         </Heading>
 

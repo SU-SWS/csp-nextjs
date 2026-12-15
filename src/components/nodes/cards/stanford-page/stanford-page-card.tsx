@@ -28,7 +28,7 @@ const StanfordPageCard = ({node, headingLevel, ...props}: Props) => {
       isArticle
       className={cn("relative hocus:shadow-md", props.className)}
     >
-      <Heading className="[&_a]:text-black">
+      <Heading className="mt-0 [&_a]:text-black">
         <Link className="flex after:absolute after:inset-0" href={node.path || "#"}>
           {node.title}
         </Link>
