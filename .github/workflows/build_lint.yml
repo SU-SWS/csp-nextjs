@@ -15,4 +15,3 @@ jobs:
     secrets: inherit
     with:
       drupal_site: csp
-      build_pages: 500
