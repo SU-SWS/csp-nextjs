@@ -38,7 +38,7 @@ const UtilityNav = async () => {
 
 const LinkIcon = ({url, title}: {url: string; title?: Maybe<string>}) => {
   const isEmailList = url?.includes("email-list") || title?.toLowerCase().includes("email list")
-  if (isEmailList) return <EnvelopeIcon width={16} className="ml-5 inline text-stone-dark" />
-  return <UserIcon width={16} className="ml-5 inline text-stone-dark" />
+  if (isEmailList) return <EnvelopeIcon width={16} className="mb-3 ml-5 inline text-stone-dark" />
+  return <UserIcon width={16} className="mb-3 ml-5 inline text-stone-dark" />
 }
 export default UtilityNav
