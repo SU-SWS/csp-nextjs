@@ -34,7 +34,7 @@ const StanfordPageCard = ({node, headingLevel, ...props}: Props) => {
         </Link>
       </Heading>
 
-      {node.suPageDescription && <p>{node.suPageDescription}</p>}
+      {node.suPageDescription && <p className="mb-0">{node.suPageDescription}</p>}
     </ImageCard>
   )
 }
