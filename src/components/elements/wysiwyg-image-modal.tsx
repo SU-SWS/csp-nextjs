@@ -70,7 +70,7 @@ const WysiwygImageModal = ({href, alt, children, className, ...props}: Props) =>
         {/* Render the large derivative only once opened, so it isn't downloaded with the page. */}
         {open && (
           // eslint-disable-next-line @next/next/no-img-element -- itok derivative, see WysiwygImage
-          <img src={href} alt={alt || ""} className="max-h-[85vh] max-w-[90vw] object-contain" />
+          <img src={href} alt={alt || ""} className="max-h-[85vh] max-w-[90vw] rounded-csp-md object-contain" />
         )}
 
         <button
