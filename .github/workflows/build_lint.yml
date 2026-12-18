@@ -11,9 +11,8 @@ permissions:
 jobs:
   ci:
     name: CI
-    uses: SU-SWS/cardinalsites-nextjs/.github/workflows/build_lint_shared.yml@1.x
+    uses: SU-SWS/cardinalsites-nextjs/.github/workflows/build_lint_shared.yml@shared-workflow-defaults
     secrets: inherit
     with:
       drupal_site: csp
-      drupal_db_source: sync
       build_pages: 500
